@@ -95,7 +95,25 @@
   color: var(--color-ink);
   cursor: pointer;
 }
-.nav-toggle svg { width: 24px; height: 24px; }
+.nav-toggle svg { width: 24px; height: 24px; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+
+/* Open state: the hamburger turns into a close (×) icon, drawn with two bars (no extra markup) */
+.nav-toggle { position: relative; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.nav-toggle::before,
+.nav-toggle::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 22px; height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.nav-toggle[aria-expanded="true"] { background: var(--color-blue-100); border-color: var(--color-blue-100); }
+.nav-toggle[aria-expanded="true"] svg { opacity: 0; transform: rotate(90deg); }
+.nav-toggle[aria-expanded="true"]::before { opacity: 1; transform: translate(-50%, -50%) rotate(45deg); }
+.nav-toggle[aria-expanded="true"]::after  { opacity: 1; transform: translate(-50%, -50%) rotate(-45deg); }
 
 @media (max-width: 1280px) {
   .header-phone { display: none; }
@@ -142,6 +160,9 @@
   .nav__item--has-sub.is-open > .nav__sub { display: block; }
   .nav__mobile-cta { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
   body.nav-open { overflow: hidden; }
+  /* The drawer starts at --header-h from the top of the screen: hide the top bar while it is
+     open so the header (logo + close button) sits at the top and is never covered. */
+  body.nav-open .topbar { display: none; }
 }
 @media (min-width: 961px) { .nav__mobile-cta { display: none; } }
 

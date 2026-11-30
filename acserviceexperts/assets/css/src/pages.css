@@ -15,10 +15,18 @@
   overflow: hidden;
 }
 .hero__bg { position: absolute; inset: 0; z-index: -2; }
-.hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+/* The photo's subject (the couple) sits at ~70–90% across, so crop from the right, not the centre. */
+.hero__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, rgba(12, 33, 53, 0.94) 0%, rgba(12, 33, 53, 0.82) 45%, rgba(12, 33, 53, 0.35) 100%);
+}
+/* Tablets & phones: the text spans the full width, so shade top-to-bottom instead of left-to-right */
+@media (max-width: 960px) {
+  .hero__bg img { object-position: 84% 50%; }
+  .hero::before {
+    background: linear-gradient(180deg, rgba(12, 33, 53, 0.9) 0%, rgba(12, 33, 53, 0.78) 50%, rgba(12, 33, 53, 0.68) 100%);
+  }
 }
 .hero__content { max-width: 680px; }
 .hero .eyebrow { color: var(--color-on-dark); }
@@ -110,7 +118,20 @@
 .sidebar-promos img { width: 100%; border-radius: var(--radius-md); }
 @media (max-width: 1024px) {
   .article { grid-template-columns: 1fr; }
-  .sidebar { position: static; }
+  /* Sidebar moves under the article: use the width instead of stretching each block.
+     Call card + Services side by side; Recent posts and the promo row span the full width. */
+  .sidebar { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+  .sidebar > :nth-child(n + 3) { grid-column: 1 / -1; }
+  .sidebar .recent-posts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
+  .sidebar .recent-posts li:nth-last-child(2):nth-child(odd) { padding-bottom: 0; border-bottom: 0; }
+  /* Promo artwork is 340px wide: show the three side by side so they never upscale */
+  .sidebar-promos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sidebar { grid-template-columns: minmax(0, 1fr); }
+  .sidebar .recent-posts { grid-template-columns: minmax(0, 1fr); }
+  .sidebar .recent-posts li:nth-last-child(2):nth-child(odd) { padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-line); }
+  .sidebar-promos { grid-template-columns: minmax(0, 1fr); width: 100%; max-width: 400px; margin-inline: auto; }
 }
 
 /* Home About section: text left, photo + feature cards right */
@@ -150,4 +171,4 @@
 .recent-posts a:not(.recent-posts__thumb) { font-size: 0.9375rem; }
 .promo-row { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
 .promo-row img { width: 100%; height: auto; border-radius: var(--radius-md); }
-@media (max-width: 640px) { .promo-row { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .promo-row { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; } }
