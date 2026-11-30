@@ -4,7 +4,7 @@ The redesigned website as plain HTML, CSS and JavaScript. No WordPress or databa
 
 It uses the same design, templates and SEO set-up as the WordPress theme (`acse-modern`), and includes a **Get a Free Quote** form.
 
-## Pages (40)
+## Pages (190)
 
 | URL | File |
 | --- | --- |
@@ -12,9 +12,9 @@ It uses the same design, templates and SEO set-up as the WordPress theme (`acse-
 | `/about/` | `about/index.html` |
 | `/hvac-repair/`, `/ac-installation/`, `/air-duct-cleaning/`, `/ac-coil-cleaning/`, `/ac-leaking-water/`, `/ac-blowing-hard-air/` | `<slug>/index.html` |
 | `/contact/` (with the quote form) | `contact/index.html` |
-| `/blog/`, `/blog/page/2/` | `blog/…/index.html` |
-| 10 blog posts, same URLs as today (e.g. `/ac-warning-signs-before-breakdown/`) | `<post-slug>/index.html` |
-| 18 tag pages `/tag/<tag>/` (kept out of Google with `noindex`) | `tag/<tag>/index.html` |
+| `/blog/`, `/blog/page/2/` … `/blog/page/8/` (10 posts per page) | `blog/…/index.html` |
+| All 72 blog posts from the live site, same URLs as today (e.g. `/ac-warning-signs-before-breakdown/`) | `<post-slug>/index.html` |
+| 100 tag pages `/tag/<tag>/`, one per tag used on the live posts (kept out of Google with `noindex`) | `tag/<tag>/index.html` |
 | Not-found page | `404.html` |
 
 The URLs match the current site exactly, so existing Google rankings and links keep working.
@@ -65,10 +65,10 @@ On **Nginx** instead of Apache, add the equivalent of `.htaccess`: `try_files $u
 The text and images now come from the live site:
 
 - **Images:** all 45 images and the logo are in `wp-content/uploads/` and `assets/images/brands/`.
-- **Full text:** the 10 blog posts, 6 service pages and About page carry the complete live article text. The homepage About intro, service card excerpts, "What we do" intro and the referral disclaimer use the live wording.
+- **Full text:** all 72 blog posts, 6 service pages and About page carry the complete live article text. The homepage About intro, service card excerpts, "What we do" intro and the referral disclaimer use the live wording.
 - **Cleaned up:** WordPress inline styles and empty paragraphs were removed. Links to pages that don't exist here (older posts not on the /blog/ page) became plain text. Links to other sites open in a new tab.
 - **Fixed heading levels:** sibling sections share one level and each page has one H1. This changes the tag only, never the wording. Where the old site used numbered list items or bold text as section titles, they're real headings here.
-- **Not included:** older blog posts that aren't listed on the current /blog/ page (e.g. `/top-3-hidden-ac-errors-every-homeowner-should-know/`). To keep their rankings, copy one post folder per article, or 301-redirect their URLs to /blog/ in `.htaccess`.
+- **External images:** 6 older posts show 10 pictures that the live site loads from other websites (e.g. gallup.com, hindustantimes.com). They are kept as on the live site; replace them with your own images if those sites remove them.
 - **Privacy policy:** the live cookie notice links to one. Add that page as `privacy-policy/index.html` if needed.
 
 ## Editing
@@ -83,7 +83,7 @@ The text and images now come from the live site:
 - **Headings and markup:** one H1 per page, no skipped heading levels, and semantic HTML5 landmarks.
 - **Canonical and sharing tags:** canonical URLs, plus Open Graph and Twitter cards.
 - **Structured data:** HVACBusiness, WebSite, BreadcrumbList, BlogPosting and Service.
-- **Crawling:** `sitemap.xml` with 20 indexable URLs, `robots.txt`, and noindex on tag pages and the 404 page.
+- **Crawling:** `sitemap.xml` with 89 indexable URLs, `robots.txt`, and noindex on tag pages and the 404 page.
 - **Images:** width/height set on images, lazy-loading below the fold, and a preloaded hero.
 - **Speed:** one 32 KB CSS file and one small deferred script.
 

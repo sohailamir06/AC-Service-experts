@@ -187,3 +187,13 @@
   .form__grid { grid-template-columns: minmax(0, 1fr); }
   .form__actions .btn { width: 100%; }
 }
+
+/* Whole blog card opens the post: the title link stretches over the card */
+.post-card { position: relative; cursor: pointer; }
+.post-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.post-card__title a:focus-visible { outline: none; }
+.post-card:focus-within { outline: 3px solid var(--color-blue-600); outline-offset: 3px; }
+.post-card:hover .post-card__title a { color: var(--color-blue-600); }
+.post-card__more { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); font-weight: 600; font-size: var(--fs-small); color: var(--color-blue-600); }
+.post-card__more .icon { width: 14px; height: 14px; transition: transform var(--dur) var(--ease); }
+.post-card:hover .post-card__more .icon { transform: translateX(4px); }
