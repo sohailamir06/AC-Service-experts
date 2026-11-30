@@ -1,0 +1,92 @@
+/* ==========================================================================
+   AC Service Experts — Design tokens
+   Single source of truth for colour, type, spacing, radius and elevation.
+   The blues are built on the logo colour (#4682b4, steel blue, hue 207°);
+   the warm accent is its complement, used for call-to-action buttons.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand colour (steel blue, from the logo) ---- */
+  --color-navy-900: #0c2135;   /* deepest surface: top bar, footer          */
+  --color-navy-800: #133150;   /* hero overlay, dark sections               */
+  --color-blue-500: #4682b4;   /* logo blue: decorative lines, icons        */
+  --color-blue-600: #2b6699;   /* primary: links, primary button (6:1)      */
+  --color-blue-700: #1f5180;   /* primary hover                             */
+  --color-blue-300: #8fbbe0;   /* light blue on dark surfaces               */
+  --color-blue-100: #e3edf6;   /* cool tint: section backgrounds, chips     */
+  --color-blue-50:  #f2f7fb;   /* softest tint                              */
+
+  /* ---- Accent (warm orange, complements the logo blue) ---- */
+  --color-accent-400: #ee8a3c; /* decorative accent on dark backgrounds     */
+  --color-accent-600: #c2560f; /* call-to-action (phone) buttons (4.5:1)    */
+  --color-accent-700: #a8470b; /* accent hover                              */
+
+  /* ---- Feedback ---- */
+  --color-danger-600: #c8102e; /* required marks, invalid fields            */
+  --color-danger-700: #a10d25; /* error text                                */
+
+  /* ---- Neutrals (tinted toward the brand hue) ---- */
+  --color-ink:      #13263a;   /* headings                                  */
+  --color-text:     #3d4a5a;   /* body copy                                 */
+  --color-muted:    #5a6676;   /* captions, meta                            */
+  --color-line:     #dce4ec;   /* hairlines, card borders                   */
+  --color-surface:  #ffffff;
+  --color-surface-alt: #f5f8fb;
+  --color-on-dark:  #ffffff;
+  --color-on-dark-muted: #b4c5d6;
+
+  /* ---- Typography ---- */
+  --font-heading: "Plus Jakarta Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --fs-display: clamp(2.25rem, 1.55rem + 2.9vw, 3.5rem);  /* hero H1 */
+  --fs-h1: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  --fs-h2: clamp(1.625rem, 1.35rem + 1.15vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-h4: 1.0625rem;
+  --fs-lead: 1.125rem;
+  --fs-body: 1rem;
+  --fs-prose: 1.0625rem;       /* long-form article text */
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.75rem;
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-body: 1.7;
+
+  --ls-tight: -0.02em;         /* large headings */
+  --ls-snug: -0.01em;          /* small headings, buttons */
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-pad: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --page-hero-pad: clamp(3rem, 2.25rem + 3vw, 4.5rem);
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation (navy-tinted) ---- */
+  --shadow-sm: 0 1px 2px rgba(12, 33, 53, 0.05), 0 1px 3px rgba(12, 33, 53, 0.07);
+  --shadow-md: 0 8px 24px rgba(12, 33, 53, 0.08);
+  --shadow-lg: 0 20px 44px rgba(12, 33, 53, 0.13);
+
+  /* ---- Layout ---- */
+  --container: 1280px;
+  --container-narrow: 820px;
+  --header-h: 80px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 200ms;
+}

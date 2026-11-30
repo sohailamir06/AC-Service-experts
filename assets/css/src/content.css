@@ -11,15 +11,15 @@
 .wp-caption-text, figcaption { margin-top: var(--space-2); font-size: var(--fs-small); color: var(--color-muted); }
 
 /* ---- Prose: everything typed in the WordPress editor ---- */
-.prose { color: var(--color-text); }
+.prose { font-size: var(--fs-prose); line-height: 1.75; color: var(--color-text); }
 .prose > * + * { margin-top: var(--space-4); }
 .prose p { margin-bottom: 0; }
 .prose > :first-child { margin-top: 0; }
 .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 { margin: var(--space-7) 0 var(--space-3); }
-.prose h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
-.prose h3 { font-size: 1.375rem; }
-.prose h4 { font-size: 1.1875rem; }
-.prose h5, .prose h6 { font-size: 1.0625rem; }
+.prose h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem); }
+.prose h3 { font-size: 1.3125rem; }
+.prose h4 { font-size: 1.125rem; }
+.prose h5, .prose h6 { font-size: 1rem; }
 .prose h2 + *, .prose h3 + *, .prose h4 + *, .prose h5 + * { margin-top: 0; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .prose strong { color: var(--color-ink); }
@@ -38,6 +38,7 @@
 .prose blockquote {
   margin: var(--space-6) 0; padding: var(--space-5) var(--space-6);
   background: var(--color-blue-50); border-radius: var(--radius-md);
+  border-left: 4px solid var(--color-blue-500);
   font-size: var(--fs-lead); color: var(--color-ink);
 }
 .prose hr { border: 0; border-top: 1px solid var(--color-line); margin: var(--space-7) 0; }
@@ -55,7 +56,7 @@
 .article__quote { margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--color-line); }
 .article__quote .section-head { margin-bottom: var(--space-5); }
 
-.sidebar-card__title { margin: 0 0 var(--space-3); font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--color-ink); }
+.sidebar-card__title { margin: 0 0 var(--space-3); font-family: var(--font-heading); font-size: 1.125rem; letter-spacing: var(--ls-snug); font-weight: 700; color: var(--color-ink); }
 .sidebar-card--dark .sidebar-card__title { color: var(--color-on-dark); }
 
 /* ---- Post cards (blog lists) ---- */
@@ -152,26 +153,26 @@
 .form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
 .form__field { display: grid; gap: var(--space-2); align-content: start; margin: 0; min-width: 0; }
 .form__field--full { grid-column: 1 / -1; }
-.form__field > label, .form__choice legend { font-family: var(--font-heading); font-size: 0.9375rem; font-weight: 600; color: var(--color-ink); }
-.form__req { color: var(--color-red-600); }
+.form__field > label, .form__choice legend { font-family: var(--font-heading); font-size: 0.875rem; font-weight: 700; color: var(--color-ink); }
+.form__req { color: var(--color-danger-600); }
 .form input[type="text"], .form input[type="tel"], .form input[type="email"], .form select, .form textarea {
   width: 100%; min-height: 48px; padding: var(--space-3) var(--space-4);
   font: inherit; font-size: 1rem; color: var(--color-ink);
-  background: var(--color-surface); border: 1px solid #7b889c; /* 3.6:1 against white (WCAG non-text contrast) */ border-radius: var(--radius-sm);
+  background: var(--color-surface); border: 1px solid #788799; /* 3.6:1 against white (WCAG non-text contrast) */ border-radius: var(--radius-sm);
   transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 .form textarea { min-height: 120px; resize: vertical; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--color-blue-600); box-shadow: 0 0 0 3px var(--color-blue-100); }
-.form input[aria-invalid="true"], .form select[aria-invalid="true"] { border-color: var(--color-red-600); border-width: 2px; }
+.form input[aria-invalid="true"], .form select[aria-invalid="true"] { border-color: var(--color-danger-600); border-width: 2px; }
 .form input[aria-invalid="true"]:focus, .form select[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.15); }
-.form__error { margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--color-red-700); }
+.form__error { margin: 0; font-size: var(--fs-small); font-weight: 600; color: var(--color-danger-700); }
 
 .form__choice { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; border: 0; }
 .form__choice legend { width: 100%; margin-bottom: var(--space-2); padding: 0; }
 .form__choice label, .form__consent label { display: inline-flex; gap: var(--space-2); align-items: flex-start; cursor: pointer; }
 .form__choice label { align-items: center; min-height: 48px; }
 .form input[type="radio"], .form input[type="checkbox"] { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--color-blue-600); }
-.form__consent label { font-size: var(--fs-small); color: var(--color-text); }
+.form__consent label { font-family: var(--font-body); font-size: var(--fs-small); font-weight: 400; line-height: 1.6; color: var(--color-text); }
 
 .form__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-5); }
@@ -180,7 +181,7 @@
 
 .form-status__msg { margin: 0 0 var(--space-5); padding: var(--space-4) var(--space-5); border-radius: var(--radius-md); font-weight: 600; }
 .form-status__msg--success { color: #0b5d2a; background: #e6f6ec; border: 1px solid #b6e2c4; }
-.form-status__msg--error { color: var(--color-red-700); background: #fdecee; border: 1px solid #f5c2c9; }
+.form-status__msg--error { color: var(--color-danger-700); background: #fdecee; border: 1px solid #f5c2c9; }
 
 @media (max-width: 640px) {
   .quote-form { padding: var(--space-5); }

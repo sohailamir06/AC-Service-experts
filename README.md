@@ -4,6 +4,17 @@ The redesigned website as plain HTML, CSS and JavaScript. No WordPress or databa
 
 It uses the same design, templates and SEO set-up as the WordPress theme (`acse-modern`), and includes a **Get a Free Quote** form.
 
+## WordPress theme
+
+The same site is also available as an installable WordPress theme in [`acserviceexperts/`](acserviceexperts/), with a one-click importer for all pages, posts, images and menus. Upload `acserviceexperts.zip` in **Appearance → Themes → Add New → Upload Theme**; see [acserviceexperts/README.md](acserviceexperts/README.md).
+
+After changing the static pages or images, rebuild the theme's content and zip:
+
+```
+python tools/export_wp_content.py   # pages, posts, tags, images -> acserviceexperts/demo-content/
+python tools/package_theme.py       # -> acserviceexperts.zip
+```
+
 ## Pages (190)
 
 | URL | File |

@@ -16,7 +16,10 @@ body {
   color: var(--color-text);
   background: var(--color-surface);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-optical-sizing: auto;
 }
 
 img, svg, iframe { display: block; max-width: 100%; }
@@ -33,14 +36,15 @@ h1, h2, h3, h4 {
   font-weight: 700;
   line-height: var(--lh-tight);
   color: var(--color-ink);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-tight);
+  text-wrap: balance;
 }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
-h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); }
+h3 { font-size: var(--fs-h3); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); }
+h4 { font-size: var(--fs-h4); line-height: var(--lh-snug); letter-spacing: var(--ls-snug); }
 
-p { margin: 0 0 var(--space-4); }
+p { margin: 0 0 var(--space-4); text-wrap: pretty; }
 p:last-child { margin-bottom: 0; }
 
 ul, ol { margin: 0; padding: 0; list-style: none; }
@@ -57,7 +61,7 @@ address { font-style: normal; }
 
 .section-head { max-width: 680px; margin: 0 auto var(--space-7); text-align: center; }
 .section-head--left { margin-inline: 0; text-align: left; }
-.section-head p { font-size: var(--fs-lead); color: var(--color-muted); }
+.section-head p { font-size: var(--fs-lead); line-height: 1.65; color: var(--color-muted); }
 
 .eyebrow {
   display: inline-flex;
@@ -67,13 +71,13 @@ address { font-style: normal; }
   font-family: var(--font-heading);
   font-size: var(--fs-eyebrow);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-blue-600);
 }
-.eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+.eyebrow::before { content: ""; width: 24px; height: 2px; border-radius: 2px; background: var(--color-blue-500); }
 
-.lead { font-size: var(--fs-lead); }
+.lead { font-size: var(--fs-lead); line-height: 1.65; }
 
 .visually-hidden {
   position: absolute !important;
